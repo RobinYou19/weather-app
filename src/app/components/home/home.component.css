@@ -1,0 +1,39 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  transition: all 0.4s ease;
+}
+
+/* 🔵 Cold */
+.home-container.cold {
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  animation: coldPulse 0.6s ease;
+}
+
+/* 🔥 Hot */
+.home-container.hot {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  animation: hotPulse 0.6s ease;
+}
+
+/* ⚪ Normal */
+.home-container.normal {
+  background: #f5f5f5;
+}
+
+/* Animations */
+@keyframes coldPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hotPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}

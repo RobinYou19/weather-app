@@ -1,0 +1,15 @@
+<div class="home-container" [ngClass]="uiState()">
+  <div class="search-box">
+    <input [formControl]="city" placeholder="Enter city" />
+    <button (click)="search()">Search</button>
+  </div>
+
+  <p *ngIf="!weather()">No weather data yet</p>
+
+  <div *ngIf="weather()">
+    <app-weather-card 
+      [data]="weather()" 
+      (dummyEvent)="onDummy($event)">
+    </app-weather-card>
+  </div>
+</div>
